@@ -33,7 +33,13 @@
     }
   }
 
-
+  # Make .Last() call finalizeSession() when R finishes.
+  tryCatch({
+    addFinalizerToLast()
+  }, error=function(ex) {
+    msg <- paste("The R.utils package may have failed to append a session finalizer to .Last(), because: ", ex$message, sep="")
+    warning(msg, call.=FALSE, immediate.=TRUE)
+  })
 } # .onLoad()
 
 
@@ -50,14 +56,6 @@
 #                                       conflict="quiet")
 #    assign("parse.default", parse.default, pos=pos)
 #    assignInNamespace("parse.default", parse.default, pos=pos)
-
-    # Make .Last() call finalizeSession() when R finishes.
-    tryCatch({
-      addFinalizerToLast()
-    }, error=function(ex) {
-      msg <- paste("The R.utils package may have failed to append a session finalizer to .Last(), because: ", ex$message, sep="")
-      warning(msg, call.=FALSE, immediate.=TRUE)
-    })
 
     onSessionExit(function(...) detachPackage(pkgname))
   } # if (length(pos) == 1L)

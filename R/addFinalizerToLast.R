@@ -57,8 +57,8 @@ setMethodS3("addFinalizerToLast", "default", function(...) {
     # Define a new .Last() function
     .Last <- function(...) {
       tryCatch({
-        if (exists("finalizeSession", mode="function"))
-          finalizeSession()
+        if (is.element("R.utils", loadedNamespaces()))
+          R.utils::finalizeSession()
         if (exists(".LastOriginal", mode="function")) {
           .LastOriginal <- get(".LastOriginal", mode="function")
           .LastOriginal()
@@ -71,8 +71,8 @@ setMethodS3("addFinalizerToLast", "default", function(...) {
     # B) Create a new one
     .Last <- function(...) {
       tryCatch({
-        if (exists("finalizeSession", mode="function"))
-          finalizeSession()
+        if (is.element("R.utils", loadedNamespaces()))
+          R.utils::finalizeSession()
       }, error = function(ex) {
         message("Ignoring error occured in .Last(): ", as.character(ex))
       })
